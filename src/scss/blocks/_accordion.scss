@@ -1,0 +1,79 @@
+@import '../helpers/variables';
+@import '../helpers/mixins';
+
+.accordion-item {
+  border-bottom: 1px solid $grey-200;
+}
+
+.accordion-item__trigger {
+  @include font(16px, 1.33, 600);
+  @include transition(background);
+
+  position: relative;
+  padding: 20px 86px 20px 12px;
+  color: #000;
+  cursor: pointer;
+
+  &:hover,
+  .accordion-item_active & {
+    background: $blue-100;
+  }
+
+  @media (min-width: $screen-xl) {
+    padding: 28px 86px 28px 24px;
+    font-weight: 500;
+    font-size: 24px;
+  }
+}
+
+.accordion-item__button {
+  @include flex-centering;
+  @include transition;
+
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  aspect-ratio: 1;
+  border: 1px solid $red-200;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 24px;
+  color: $red-200;
+
+  .accordion-item:hover &,
+  .accordion-item_active & {
+    border-color: $red-200;
+    background: $red-200;
+    color: #fff;
+  }
+
+  .accordion-item_active & {
+    transform: translateY(-50%) scaleY(-1);
+  }
+
+  @media (min-width: $screen-xl) {
+    right: 24px;
+    top: 44px;
+  }
+}
+
+.accordion-item__arrow {
+  font-size: inherit;
+}
+
+.accordion-item__body {
+  @include font(16px, 1.33);
+
+  display: none;
+  padding: 21px 12px;
+
+  .accordion-item_active & {
+    display: block;
+  }
+
+  @media (min-width: $screen-xl) {
+    padding: 21px 24px;
+  }
+}

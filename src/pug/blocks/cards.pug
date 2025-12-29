@@ -1,0 +1,96 @@
+-
+  var cardsItems = [
+    {
+      proposalTitlePart1: 'CFP',
+      proposalTitlePart2: 'is Open',
+      proposalDate: 'Until March 31',
+      proposal: true,
+      buttonText: 'Submit Proposal',
+    },
+    {
+      img: './images/rachel-nabors.jpg',
+      name: 'Rachel Nabors',
+      position: 'DevX consultant, USA',
+      talk: 'Managing Ourselves Managing Each Other',
+    },
+    {
+      img: './images/charity-majors.jpg',
+      name: 'Charity Majors',
+      position: 'honeycomb.io, USA',
+      talk: 'The Art of Interviewing People or How to Identify Senior Talent'
+    },
+    {
+      img: './images/krasimir-tsonev.jpg',
+      name: 'Krasimir Tsonev',
+      position: 'Antidote.me, Bulgaria',
+      talk: ''
+    },
+    {
+      img: './images/vanessa-raath.jpg',
+      name: 'Vanessa Raath',
+      position: 'The Talent Hunter, South Africa',
+      talk: ''
+    },
+    {
+      img: './images/bassem-dghaidi.jpg',
+      name: 'Bassem Dghaidi',
+      position: 'GitHub, Netherlands',
+      talk: ''
+    },
+    {
+      img: './images/speakers_smile_next.svg',
+      emtpy: true
+    },
+    {
+      img: './images/speakers_smile_last.svg',
+      emtpy: true
+    },
+  ];
+
+
+.cards
+  each item, index in cardsItems
+    if (item.proposal)
+      .card-proposal
+        .card-proposal__body
+          .card-proposal__title
+            = item.proposalTitlePart1
+            br
+            = item.proposalTitlePart2
+          .card-proposal__date= item.proposalDate
+        button.card-proposal__button= item.buttonText
+
+    if (!item.emtpy && !item.proposal)
+      .card-item
+        img.card-item__img(src=item.img, width='392', height='260', alt='text')
+
+        .card-item__body
+          h3.card-item__name= item.name
+
+          .card-item__pos= item.position
+
+          if (item.talk)
+            p.card-item__text
+              span.card-item__label Talk
+              = item.talk
+
+        .card-item__footer
+          .social
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#instagram-icon')
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#x-icon')
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#facebook-icon')
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#youtube-icon')
+
+    if (item.emtpy)
+      .card-placeholder
+        .card-placeholder__icon-shell
+          img.card-placeholder__icon(src=item.img, alt='text')
+        p.card-placeholder__hint To be announced soon

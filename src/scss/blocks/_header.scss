@@ -1,0 +1,295 @@
+@import '../helpers/variables';
+@import '../helpers/mixins';
+
+/* header */
+.header {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 35px 0;
+  color: #000;
+
+  @media (max-width: $screen-1600) {
+    gap: 52px;
+  }
+}
+/* !header */
+
+/* logo */
+.logo {
+  display: block;
+}
+
+.logo__img {
+  display: block;
+  height: auto;
+}
+/* !logo */
+
+.header__top {
+  border-bottom: 1px solid rgba(0,0,0, 0.1);
+  margin-bottom: 50px;
+}
+
+.header__top-inner {
+  display: flex;
+  padding-bottom: 30px;
+  gap: 32px;
+
+  @media (max-width: $screen-1600) {
+    padding-bottom: 24px;
+  }
+}
+
+.header__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: auto;
+  max-width: 856px;
+  flex: 1;
+  gap: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 16px;
+  line-height: 1.4;
+  text-transform: uppercase;
+
+  @media (max-width: $screen-1600) {
+    display: none;
+  }
+}
+
+.nav__link {
+  @include transition;
+
+  position: relative;
+  text-decoration: none;
+  color: #000;
+
+  &:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 100%;
+    border-bottom: 1px solid currentColor;
+    transition: right .3s ease-out;
+  }
+}
+
+.nav__link:hover {
+  &:before {
+    right: 0;
+  }
+}
+
+.header__toggler {
+  margin-left: auto;
+}
+
+.toggler  {
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+}
+
+.header__time {
+  display: none;
+  margin-bottom: 40px;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+
+  @media (max-width: $screen-1600) {
+    display: block;
+  }
+}
+
+.header__text {
+  display: none;
+  margin: 40px 0 0 0;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $screen-1600) {
+    display: block;
+  }
+}
+
+/* control-buttons */
+.control-button {
+  @include transition;
+  @include flex-centering;
+
+  flex: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-size: 32px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.control-button__icon {
+  @include transition;
+
+  font-size: inherit;
+
+  &:hover {
+    color: $icon-hover-color;
+  }
+}
+
+.toggler__list {
+  display: none;
+}
+/* !control-buttons */
+
+.header__info {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.header__button {
+  display: none;
+
+  @media (max-width: $screen-1600) {
+    display: block;
+  }
+}
+
+/* header-meta */
+.header__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 114px;
+  //margin-top: -128px;
+  margin-top: -7.3%;
+
+  @media (max-width: $screen-1600) {
+    gap: 32px;
+    margin-top: 52px;
+  }
+}
+
+.meta-grid,
+.event-grid {
+  --n: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+}
+
+.event-grid {
+  @media (max-width: $screen-1600) {
+    display: none;
+  }
+}
+
+.meta-grid {
+  @media (max-width: $screen-1600) {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+.meta-grid__icons {
+  justify-content: space-between;
+
+  @media (max-width: $screen-1600) {
+    display: none;
+  }
+}
+/* !header-meta */
+
+/* counter */
+.counter {
+  display: flex;
+  flex-direction: column;
+  padding: 0 48px;
+  gap: 27px;
+  border-right: 2px solid #7a7975;
+
+  &:nth-child(2) {
+    border-left: 2px solid #7a7975;
+
+    @media (max-width: $screen-1600) {
+      border: none;
+    }
+  }
+
+  @media (max-width: $screen-1600) {
+    gap: 20px;
+    padding: 0;
+    border: none;
+  }
+}
+
+.counter__number {
+  font-family: $font-family-secondary;
+  font-size: 100px;
+  font-weight: 500;
+  line-height: 80%;
+
+  @media (max-width: $screen-1600) {
+    font-size: 40px;
+  }
+}
+
+.counter__text {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $screen-1600) {
+    font-size: 12px;
+  }
+}
+/* !counter */
+
+.event {
+  display: flex;
+  flex-direction: column;
+  grid-column: 3 / span 1;
+  padding: 0 25px;
+
+  @media (max-width: $screen-1600) {
+    padding: 0;
+  }
+}
+
+.event__time,
+.event__status {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+
+  @media (max-width: $screen-1600) {
+    font-size: 16px;
+  }
+}
+
+.event__button {
+  margin-top: 26px;
+}
+
+.event__text {
+  margin: 28px 0 0 0;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $screen-1600) {
+    font-size: 16px;
+  }
+}
+/* event */

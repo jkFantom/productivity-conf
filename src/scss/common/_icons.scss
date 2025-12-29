@@ -1,0 +1,29 @@
+.icon {
+  @include icon;
+}
+
+/* socias */
+.social {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 20px;
+  color: #000;
+}
+
+.social_vertical {
+  flex-direction: column;
+  gap: 24px;
+}
+
+.social__icon {
+  @include transition;
+
+  font-size: inherit;
+  color: #000;
+
+  &:hover {
+    color: $icon-hover-color;
+  }
+}
+/* !socias */

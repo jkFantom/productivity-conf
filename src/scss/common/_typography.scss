@@ -1,0 +1,28 @@
+@import '../helpers/variables';
+@import '../helpers/mixins';
+
+.h1 {
+  @include font(
+      clamp(41px, 12vw, 221px),
+      0.9,
+      500,
+      $font-family-secondary
+  );
+
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #000;
+
+  @media (max-width: $screen-1600) {
+    font-size: clamp(36px, 4vw, 221px);
+  }
+}
+
+.h2 {
+  @include font(16px, 1, 400);
+
+  letter-spacing: -0.02em;
+  color: #000;
+
+}

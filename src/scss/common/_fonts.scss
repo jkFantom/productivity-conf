@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Geist Mono';
+  src:
+    local('Geist Mono Regular'), local('GeistMono-Regular'),
+    url('../fonts/GeistMono-Regular.woff2') format('woff2'),
+    url('../fonts/GeistMono-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mona Sans Wide Medium';
+  src:
+    local('Mona Sans Wide Medium'),
+    local('Mona-Sans-Wide-Medium'),
+    url('../fonts/Mona-Sans-MediumWide.woff2') format('woff2'),
+    url('../fonts/Mona-Sans-MediumWide.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Mona Sans Medium';
+  src:
+    local('Mona Sans Medium'), local('Mona-Sans-Medium'),
+    url('../fonts/Mona-Sans-Medium.woff2') format('woff2'),
+    url('../fonts/Mona-Sans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}

@@ -1,0 +1,88 @@
+// General Project Styles
+@import 'common/normalize';
+@import 'helpers/variables';
+@import 'helpers/mixins';
+@import 'common/fonts';
+@import 'common/typography';
+@import 'common/icons';
+@import 'common/buttons';
+
+@import 'blocks/lines';
+@import 'blocks/header';
+@import 'blocks/section';
+@import 'blocks/cards';
+@import 'blocks/feature';
+@import 'blocks/mobile-layer';
+
+*, *:after, *:before {
+  box-sizing: inherit;
+}
+
+html {
+  @include font;
+
+  background: #f5f3eb url('../images/lightning.svg') 100% 0 no-repeat;
+  background-size: 1360px auto;
+  color: #000;
+
+  position: relative;
+  scroll-behavior: smooth;
+
+  @media (max-width: $screen-1600) {
+    background-size: 700px auto;
+  }
+
+  @media (max-width: $screen-xs) {
+    background-size: 600px auto;
+    background-position: 30% 0;
+  }
+}
+
+.container {
+  @include container;
+}
+
+/* page */
+.page {
+  overflow-x: hidden;
+  padding-top: 40px;
+  padding-bottom: 100px;
+
+  @media (max-width: $screen-1600) {
+    padding-top: 16px;
+  }
+}
+
+.page__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+
+  @media (max-width: $screen-1600) {
+    gap: 64px;
+  }
+}
+
+/* !page */
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.hide-on-tablet {
+  @media (max-width: $screen-1200) {
+    display: none;
+  }
+}
+
+.show-on-tablet {
+  @media (max-width: $screen-1200) {
+    display: none;
+  }
+}
+
+

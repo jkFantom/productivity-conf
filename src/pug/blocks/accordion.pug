@@ -1,0 +1,46 @@
+-
+  var accordionItems = [
+    {
+      title: 'Für wen ist der Hausnotruf geeignet?',
+      text: 'Der Hausnotruf kann Leben retten und ist prinzipiell für jeden geeignet. Für ältere Menschen ist er ideal. Häufig wird er von Personen genutzt, die gesundheitlich eingeschränkt oder oft allein sind. Es gibt auch mobile Notrufgeräte, die sogar außerhalb der Wohnung funktionieren. Sehr wichtig ist auch: Der Hausnotruf erhöht Ihr persönliches Sicherheitsgefühl.',
+    },
+    {
+      title: 'Wie funktioniert der Hausnotruf des Roten Kreuzes?',
+      text: 'Sie können unsere Hausnotrufzentrale im Notfall einfach per Knopfdruck alarmieren. Sie tragen den Funksender entweder wie eine Uhr am Arm oder an einer Kette um den Hals. Unsere Hausnotrufzentrale ist an jedem Tag rund um die Uhr besetzt. Im Notfall leisten wir schnelle Hilfe nach Ihren Bedürfnissen und gesundheitlichen Erfordernissen. Im Vorfeld können Sie bereits festlegen, wie wir verfahren und welche Personen wir informieren sollen.',
+    },
+    {
+      title: 'Was passiert, wenn ich den Notrufknopf nicht selbst drücken kann?',
+      text: 'Content 1',
+    },
+    {
+      title: 'Wie bekomme ich individuelle Beratung?',
+      text: 'Content 2',
+    },
+    {
+      title: 'Gibt es beim BRK-Hausnotruf zusätzliche Leistungen?',
+      text: 'Content 3',
+    },
+    {
+      title: 'Welche Informationen muss ich geben?',
+      text: 'Content 4',
+    },
+    {
+      title: 'Ab welchem Pflegegrad werden die Kosten übernommen?',
+      text: 'Content 5',
+    },
+    {
+      title: 'Wie hoch ist der Stromverbrauch eines Hausnotrufgerätes?',
+      text: 'Content 6',
+    }
+  ];
+
+
+.accordion
+  each item, index in accordionItems
+    .accordion-item
+      .accordion-item__trigger= item.title
+        button.accordion-item__button
+          svg.icon.accordion-item__arrow
+            use(xlink:href='#arrow-down-icon')
+
+      .accordion-item__body= item.text

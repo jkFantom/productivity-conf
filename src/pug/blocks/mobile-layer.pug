@@ -1,0 +1,29 @@
+-
+  var nav = [
+    {name: 'About', icon: false},
+    {name: 'Speakers', icon: false},
+    {name: 'Schedule', icon: false},
+    {name: 'Location', icon: false},
+    {name: 'Artists', icon: false},
+    {name: 'Multipass', icon: false},
+    {name: 'Prices', icon: false},
+    {name: 'Sponsors', icon: true},
+    {name: 'FAQ', icon: true},
+  ]
+
+
+.mobile-layer(aria-hidden)
+  .mobile-layer__inner
+    header.mobile-layer__header
+      .mobile-layer__label Navigation
+      button.mobile-layer-control(data-close-mobile-nav='', aria-label='Close')
+        svg.icon.mobile-layer-control__icon
+          use(xlink:href='#cross-icon')
+
+    .mobile-layer__body
+      nav.mobile-nav
+        each item in nav
+          a.mobile-nav__link(href='#')= item.name
+            if (item.icon)
+              svg.mobile-nav__icon.icon
+                use(xlink:href='#mobile-nav-icon')

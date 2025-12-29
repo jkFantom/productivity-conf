@@ -1,0 +1,70 @@
+-
+  var nav = [
+    'About',
+    'Speakers',
+    'Schedule',
+    'Location',
+  ]
+
+mixin header(options)
+  header.header
+    .header__top
+      .header__top-inner.container
+        a(href='#').header__logo
+          img(src='./images/logo.svg', alt='#', width='225', height='48').logo__img
+
+        .header__body
+          nav.nav
+            each link in nav
+              a.nav__link(href='#')= link
+
+          .header__toggler.toggler
+            button.control-button(data-mobile-nav='', aria-label='Открыть меню')
+              svg.icon.control-button__icon
+                use(xlink:href='#menu-icon')
+            ul.toggler__list
+              li.toggler__item Item
+              li.toggler__item Item
+              li.toggler__item Item
+
+    .header__info.container
+      time.header__time  november 7&mdash;8, 2024
+
+      h1.h1.header__title Productivity conf
+
+      p.header__text
+        | Productivity Conference 2024 is the essential AI and no-code event for performance-driven managers and entrepreneurs.
+
+      .header__meta
+        .event-grid
+          .event
+            time.event__time november 7&mdash;8, 2024
+            .event__status online
+
+            button.event__button.button(href='#') Get Tickets
+            p.event__text
+              | Productivity Conference 2024 is the essential AI and no-code event for performance-driven managers and entrepreneurs.
+
+        .meta-grid
+          .meta-grid__icons.social.social_vertical
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#instagram-icon')
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#x-icon')
+            a.social__link(href='#')
+              svg.icon.social__icon
+                use(xlink:href='#facebook-icon')
+
+          .counter
+            span.counter__number 2
+            span.counter__text Days of talks
+          .counter
+            span.counter__number 20+
+            span.counter__text Speakers sharing tips
+          .counter
+            span.counter__number 5K+
+            span.counter__text Engineers attending
+
+        button.header__button.button(href='#') Get Tickets

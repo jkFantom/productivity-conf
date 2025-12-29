@@ -1,0 +1,137 @@
+@import '../helpers/variables';
+@import '../helpers/mixins';
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 76px;
+
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $screen-1600) {
+    gap: 48px;
+    padding: 0 24px;
+  }
+}
+
+.feature {
+  @include transition(padding);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+
+  @media (max-width: $screen-1600) {
+    flex-direction: initial;
+    gap: 24px;
+
+    transition: initial;
+    pointer-events: none;
+  }
+
+  @media (max-width: $screen-sm) {
+    flex-direction: column;
+  }
+
+  &:before {
+    @include transition(opacity);
+
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(270deg, #5feea4, #e6ff00 48.83%);
+    opacity: 0;
+    border-radius: 24px;
+
+    @media (max-width: $screen-1600) {
+      display: none;
+    }
+  }
+
+  &:hover:before {
+    opacity: 1;
+  }
+
+  &:hover {
+    border-left: 24px solid transparent;
+    border-right: 24px solid transparent;
+    padding: 64px 80px;
+
+    @media (max-width: $screen-1600) {
+      border-left: initial;
+      border-right: initial;
+      padding: 0;
+    }
+  }
+}
+
+.feature__body {
+  flex: 1;
+
+  @media (max-width: $screen-sm) {
+    order: -1
+  }
+}
+
+.feature__title {
+  @include font(64px, 0.9, 500, $font-family-secondary);
+
+  letter-spacing: -0.02em;
+  pointer-events: initial;
+
+  @media (max-width: $screen-1600) {
+    font-size: 48px;
+    cursor: default;
+  }
+}
+
+.feature__text {
+  @include font(22px, 1.2, 400, $font-family-base);
+
+  max-width: 490px;
+  margin: 12px 0 0 0;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $screen-1600) {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+}
+
+.feature__img-sticky {
+  position: fixed;
+  z-index: 100;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  border-radius: 16px;
+
+  @media (max-width: $screen-1600) {
+    display: none;
+  }
+
+  &.js-active {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.feature__img {
+  display: none;
+  margin-top: 24px;
+  border-radius: 16px;
+
+  @media (max-width: $screen-1600) {
+    display: block;
+    max-width: 328px;
+    margin-top: 0;
+  }
+
+  @media (max-width: $screen-sm) {
+    max-width: initial;
+    width: 100%;
+  }
+}

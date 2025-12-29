@@ -1,0 +1,21 @@
+extends ../layouts/layout
+
+block head
+  +head()
+
+block header
+  +header({})
+
+block content
+  main.page
+    .page__sections.container
+      section.section
+        h2.h2.section__title Features
+        include ../blocks/features
+
+      section.section
+        h2.h2.section__title Speakers
+        include ../blocks/cards
+
+block footer
+  include ../blocks/mobile-layer

@@ -1,0 +1,33 @@
+-
+  var features = [
+    {
+      title: 'Awesome Speakers',
+      text: 'High-quality talks from field experts',
+      imgSticky: './images/feature.jpg',
+      img: './images/feature-mobile.jpg',
+    },
+    {
+      title: 'Networking',
+      text: 'Join live chat rooms, meet new friends and new opportunities',
+      imgSticky: './images/feature.jpg',
+      img: './images/feature-mobile.jpg',
+    },
+    {
+      title: 'Remote & Fun',
+      text: 'High-quality talks from field experts',
+      imgSticky: './images/feature.jpg',
+      img: './images/feature-mobile.jpg',
+    },
+  ];
+
+
+.features
+  each item, index in features
+    .feature
+      img.feature__img-sticky(src=item.imgSticky, alt='#')
+      img.feature__img(src=item.img, alt='#')
+      .feature__body
+        .feature__title&attributes({
+          'title': item.text,
+        })= item.title
+        p.feature__text= item.text
